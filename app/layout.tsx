@@ -2,6 +2,7 @@ import { SessionContextProvider } from "@/context/session-context";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { HtmlElement } from "@/components/base/html-element";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -24,12 +25,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        <SessionContextProvider>{children}</SessionContextProvider>
-      </body>
-    </html>
+    <HtmlElement>
+      <SessionContextProvider>{children}</SessionContextProvider>
+    </HtmlElement>
   );
 }
